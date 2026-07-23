@@ -1,0 +1,76 @@
+import type { Lang } from '@/types';
+
+export const translations = {
+  fi: {
+    siteTitle: 'Forssan Yrityshakemisto',
+    siteSubtitle: 'Forssan alueen yritykset',
+    searchPlaceholder: 'Etsi yritystä...',
+    allCategories: 'Kaikki kategoriat',
+    languageLabel: 'EN',
+    resultsCount: 'yritystä löytyi',
+    noResults: 'Yrityksiä ei löytynyt.',
+    noResultsHint: 'Kokeile muuttaa hakuehtoja tai kategoriaa.',
+    companiesIn: 'Yritykset kategoriassa',
+    viewDetails: 'Näytä tiedot',
+    close: 'Sulje',
+    footerInfo: 'Forssan Yrityshakemisto – Paikallisten yritysten hakemisto.',
+    footerRights: 'Kaikki oikeudet pidätetään.',
+    fieldLabels: {
+      companyName: 'Yrityksen nimi',
+      activityField: 'Toimiala',
+      address: 'Osoite',
+      phoneEmail: 'Puhelin ja sähköposti',
+      website: 'Verkkosivusto',
+      establishmentYear: 'Perustamisvuosi',
+      annualRevenue: 'Liikevaihto',
+      employees: 'Henkilöstömäärä',
+      keyPerson: 'Vastuuhenkilö / Johtaja',
+    },
+    notAvailable: 'Ei tietoa',
+    rankingTitle: 'Yritykset liikevaihdon mukaan',
+    rankingSubtitle: 'Aktiiviset yritykset järjestettynä suurimmasta pienimpään liikevaihtoon',
+    rankingRank: 'Sija',
+    rankingCompany: 'Yritys',
+    rankingCategory: 'Kategoria',
+    rankingRevenue: 'Liikevaihto',
+  },
+  en: {
+    siteTitle: 'Forssa Business Directory',
+    siteSubtitle: 'Companies in the Forssa region',
+    searchPlaceholder: 'Search companies...',
+    allCategories: 'All categories',
+    languageLabel: 'FI',
+    resultsCount: 'companies found',
+    noResults: 'No companies found.',
+    noResultsHint: 'Try adjusting your search or category.',
+    companiesIn: 'Companies in',
+    viewDetails: 'View details',
+    close: 'Close',
+    footerInfo: 'Forssa Business Directory – A directory of local businesses.',
+    footerRights: 'All rights reserved.',
+    fieldLabels: {
+      companyName: 'Company Name',
+      activityField: 'Activity Field',
+      address: 'Address',
+      phoneEmail: 'Phone & Email',
+      website: 'Website',
+      establishmentYear: 'Establishment Year',
+      annualRevenue: 'Annual Revenue',
+      employees: 'Number of Employees',
+      keyPerson: 'Key Person / Manager',
+    },
+    notAvailable: 'Not available',
+    rankingTitle: 'Company Ranking by Annual Revenue',
+    rankingSubtitle: 'Active companies ranked from highest to lowest annual revenue',
+    rankingRank: 'Rank',
+    rankingCompany: 'Company',
+    rankingCategory: 'Category',
+    rankingRevenue: 'Annual Revenue',
+  },
+} as const;
+
+export type Translation = (typeof translations)['en'];
+
+export function t(lang: Lang): Translation {
+  return translations[lang];
+}
