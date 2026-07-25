@@ -9,6 +9,10 @@ export interface CompanyDetails {
   annualRevenue: string;
   employees: string;
   keyPerson: string;
+  businessId: string;
+  companyType: string;
+  netProfit: string;
+  auditors: string;
 }
 
 export interface Company {
@@ -24,4 +28,16 @@ export interface Category {
   nameEn: string;
   icon: string;
   accent: string;
+}
+
+export type SizeGroupId = 'A' | 'B' | 'C' | 'D';
+
+export interface SizeGroup {
+  id: SizeGroupId;
+  nameFi: string;
+  nameEn: string;
+  descFi: string;
+  descEn: string;
+  accent: string;
+  icon: string;
 }

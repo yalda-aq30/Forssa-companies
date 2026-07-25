@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { X, Globe, MapPin, Phone, Calendar, TrendingUp, Users, User, Briefcase, Building2, ExternalLink } from 'lucide-react';
+import { X, Globe, MapPin, Phone, Calendar, TrendingUp, Users, User, Briefcase, Building2, ExternalLink, Hash, Scale, ClipboardCheck, Tag } from 'lucide-react';
 import type { Category, Company, Lang } from '@/types';
 import { t } from '@/i18n';
 import { CategoryIcon, accentFor } from './CategoryBadge';
@@ -32,14 +32,18 @@ export function CompanyModal({
   }, [onClose]);
 
   const fields: { key: keyof Company['details']; label: string; icon: typeof Globe }[] = [
+    { key: 'businessId', label: tr.fieldLabels.businessId, icon: Hash },
+    { key: 'companyType', label: tr.fieldLabels.companyType, icon: Tag },
     { key: 'activityField', label: tr.fieldLabels.activityField, icon: Briefcase },
     { key: 'address', label: tr.fieldLabels.address, icon: MapPin },
     { key: 'phoneEmail', label: tr.fieldLabels.phoneEmail, icon: Phone },
     { key: 'website', label: tr.fieldLabels.website, icon: Globe },
     { key: 'establishmentYear', label: tr.fieldLabels.establishmentYear, icon: Calendar },
     { key: 'annualRevenue', label: tr.fieldLabels.annualRevenue, icon: TrendingUp },
+    { key: 'netProfit', label: tr.fieldLabels.netProfit, icon: Scale },
     { key: 'employees', label: tr.fieldLabels.employees, icon: Users },
     { key: 'keyPerson', label: tr.fieldLabels.keyPerson, icon: User },
+    { key: 'auditors', label: tr.fieldLabels.auditors, icon: ClipboardCheck },
   ];
 
   const normalizeUrl = (url: string) => {

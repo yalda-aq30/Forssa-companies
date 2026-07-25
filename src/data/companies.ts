@@ -47,6 +47,8 @@ const empty = (): CompanyDetails => ({
   annualRevenue: '',
   employees: '',
   keyPerson: '',
+  businessId: '',
+  netProfit: '',
 });
 
 let _id = 0;
@@ -618,3 +620,10 @@ export const companies: Company[] = [
     },
   },
 ];
+
+// Ensure every company carries the full CompanyDetails shape (businessId + netProfit
+// were added after the initial data was written). Inline objects above omit them.
+for (const c of companies) {
+  if (c.details.businessId === undefined) (c.details as { businessId: string }).businessId = '';
+  if (c.details.netProfit === undefined) (c.details as { netProfit: string }).netProfit = '';
+}

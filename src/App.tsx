@@ -6,7 +6,9 @@ import { t } from '@/i18n';
 import { CompanyCard } from '@/components/CompanyCard';
 import { CompanyModal } from '@/components/CompanyModal';
 import { RevenueRanking } from '@/components/RevenueRanking';
+import { SizeGroups } from '@/components/SizeGroups';
 import { CategoryIcon, accentFor } from '@/components/CategoryBadge';
+import { sizeGroups, groupedCompanies } from '@/data/sizeGroups';
 
 export default function App() {
   const [lang, setLang] = useState<Lang>('fi');
@@ -95,6 +97,25 @@ export default function App() {
           </div>
         </div>
       </header>
+
+      {/* Size groups (top section) */}
+      <SizeGroups
+        groups={sizeGroups}
+        companies={groupedCompanies}
+        lang={lang}
+        onSelect={setSelected}
+      />
+
+      {/* Divider before legacy directory */}
+      <div className="mx-auto mt-8 w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center gap-3">
+          <div className="h-px flex-1 bg-slate-200" />
+          <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+            {tr.siteTitle}
+          </span>
+          <div className="h-px flex-1 bg-slate-200" />
+        </div>
+      </div>
 
       {/* Category chips */}
       <div className="mx-auto w-full max-w-7xl px-4 pt-6 sm:px-6 lg:px-8">
